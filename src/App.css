@@ -1,0 +1,23 @@
+.stage-inner {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (max-width: 1400px) {
+  .stage-inner {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .stage {
+    padding: 16px 8px 40px;
+  }
+
+  .stage-inner {
+    gap: 12px;
+  }
+}

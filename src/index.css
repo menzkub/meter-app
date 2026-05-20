@@ -1,0 +1,233 @@
+/* ───── Design Tokens ───── */
+:root {
+  /* PEA Color Palette */
+  --pea-navy: #0D3B66;
+  --pea-navy-deep: #0A2E52;
+  --pea-yellow: #FAA916;
+  --pea-yellow-soft: #FFD166;
+  --pea-teal: #2A9D8F;
+  --pea-red: #D7263D;
+  --pea-orange: #F46036;
+
+  /* Base Colors */
+  --bg: #F5F7FA;
+  --bg-card: #FFFFFF;
+  --bg-sub: #EEF2F7;
+  --border: #E1E7EE;
+  --border-strong: #C8D2DE;
+
+  /* Text Colors */
+  --text: #0F1B2D;
+  --text-2: #44546A;
+  --text-3: #6B7A90;
+  --text-inv: #FFFFFF;
+
+  /* Semantic Colors */
+  --primary: var(--pea-navy);
+  --primary-deep: var(--pea-navy-deep);
+  --accent: var(--pea-yellow);
+  --ok: #2A9D8F;
+  --warn: #F4A53A;
+  --bad: #D7263D;
+  --info: #2563EB;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(13, 59, 102, 0.06),
+    0 1px 1px rgba(13, 59, 102, 0.04);
+  --shadow: 0 4px 12px rgba(13, 59, 102, 0.07),
+    0 1px 2px rgba(13, 59, 102, 0.04);
+  --shadow-lg: 0 16px 40px rgba(10, 46, 82, 0.16),
+    0 4px 12px rgba(10, 46, 82, 0.08);
+
+  /* Typography */
+  --font: 'IBM Plex Sans Thai', 'IBM Plex Sans', -apple-system,
+    BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Dark Mode */
+:root[data-mode='dark'] {
+  --bg: #0B1322;
+  --bg-card: #131E33;
+  --bg-sub: #0F1A2E;
+  --border: #22324C;
+  --border-strong: #314866;
+  --text: #EAF1FB;
+  --text-2: #A9B7CE;
+  --text-3: #7B8AA6;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+/* Indigo Theme */
+:root[data-theme='indigo'] {
+  --pea-navy: #1E3A8A;
+  --pea-navy-deep: #172E6F;
+  --pea-yellow: #F59E0B;
+  --pea-teal: #10B981;
+}
+
+/* Violet Theme */
+:root[data-theme='violet'] {
+  --pea-navy: #5B2A86;
+  --pea-navy-deep: #43205F;
+  --pea-yellow: #FFC93C;
+  --pea-teal: #0BA98D;
+}
+
+/* Emerald Theme */
+:root[data-theme='emerald'] {
+  --pea-navy: #0F766E;
+  --pea-navy-deep: #0B5A55;
+  --pea-yellow: #F59E0B;
+  --pea-teal: #34D399;
+}
+
+/* Reset & Base Styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Stage - Main Container */
+.stage {
+  min-height: 100vh;
+  background: radial-gradient(
+      1100px 700px at 20% -10%,
+      rgba(13, 59, 102, 0.12),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 600px at 95% 110%,
+      rgba(250, 169, 22, 0.1),
+      transparent 60%
+    ),
+    #eef2f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px 80px;
+}
+
+:root[data-mode='dark'] .stage {
+  background: radial-gradient(
+      1100px 700px at 20% -10%,
+      rgba(20, 40, 70, 0.6),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 600px at 95% 110%,
+      rgba(250, 169, 22, 0.08),
+      transparent 60%
+    ),
+    #060b16;
+}
+
+/* Leaflet Customization */
+.leaflet-container {
+  font-family: var(--font);
+  background: #dde7f0;
+}
+
+:root[data-mode='dark'] .leaflet-container {
+  background: #0c1a2e;
+  filter: hue-rotate(190deg) invert(1) brightness(0.9) contrast(0.95);
+}
+
+/* Utilities */
+.tap {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.25s ease both;
+}
+
+/* Toast */
+.toast-stack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 80px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--text);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-lg);
+  font-size: 13.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
